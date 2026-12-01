@@ -37,6 +37,16 @@ int main() {
     }
     size = i_end - i_start;
     content.append(line, i_start, size);
-    println("{}", content);
+    ofstream output("final.c");
+    if (output.is_open()) {
+        output << "#include <stdio.h>" << endl;
+        output << "" << endl;
+        output << "void main() {" << endl;
+        output << "   printf(\"" << content << "\");" << endl;
+        output << "}";
+        output.close();
+    } else {
+        return -1;
+    }
     return 0;
 }
