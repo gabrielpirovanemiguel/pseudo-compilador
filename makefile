@@ -3,4 +3,3 @@ CXX = g++
 
 main: main.cpp
 	$(CXX) $(CXXFLAGS) main.cpp -o main
-
